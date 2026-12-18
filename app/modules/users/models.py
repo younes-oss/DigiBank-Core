@@ -36,6 +36,7 @@ class User(Base):
     statut:Mapped[UserStatus] = mapped_column(
         Enum(UserStatus),
         default=UserStatus.ACTIF,
+        server_default=UserStatus.ACTIF.value,
         nullable=False
     )
 

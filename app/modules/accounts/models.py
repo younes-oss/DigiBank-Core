@@ -45,6 +45,7 @@ class Account(Base):
     solde:Mapped[Decimal]=mapped_column(
         Numeric(15,2),
         default=Decimal("0.00"),
+        server_default="0.00",
         nullable=False
     )
 
@@ -55,6 +56,7 @@ class Account(Base):
     statut:Mapped[AccountStatus]=mapped_column(
         Enum(AccountStatus),
         default=AccountStatus.ACTIF,
+        server_default=AccountStatus.ACTIF.value,
         nullable=False
     )
 
